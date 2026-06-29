@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>DevUI Components — Free Copy-Paste UI Library</title>
+  <meta name="description" content="Free, open-source UI components. Pure HTML + CSS. No framework. Glassmorphism, Dark & Neon themes. Copy-paste ready."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+  /* ── TOKENS ──────────────────────────────────────────── */
+  :root {
+    --bg:      #0a0a0f;
+    --bg2:     #0f0f1a;
+    --bg3:     #141425;
+    --surface: rgba(255,255,255,.04);
+    --border:  rgba(255,255,255,.08);
+    --text:    #f0f0f8;
+    --text2:   #7a7a9a;
+    --accent:  #7c3aed;
+    --accent2: #06b6d4;
+    --green:   #10b981;
+    --pink:    #ec4899;
+    --amber:   #f59e0b;
+    --r:       12px;
+    --ff:      'Inter', sans-serif;
+    --fm:      'Fira Code', monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--ff);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 40px;
+    background:rgba(10,10,15,.85);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-logo{font-family:var(--fm);font-size:.95rem;color:var(--accent2);font-weight:500}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{font-size:.82rem;color:var(--text2);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-star{
+    font-size:.78rem;font-family:var(--fm);
+    padding:7px 16px;border-radius:6px;
+    background:var(--accent);color:#fff;
+    transition:opacity .2s;
+  }
+  .nav-star:hover{opacity:.85}
+  /* ── HERO ────────────────────────────────────────────── */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:100px 40px 60px;
+    background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(124,58,237,.18),transparent);
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--fm);font-size:.72rem;
+    padding:5px 14px;border-radius:99px;
+    background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.3);
+    color:#a78bfa;margin-bottom:24px;
+  }
+  .hero-badge::before{content:'✦';color:var(--accent)}
+  .hero h1{
+    font-size:clamp(2.8rem,7vw,5.5rem);
+    font-weight:700;letter-spacing:-.04em;
+    line-height:1.05;margin-bottom:16px;
+  }
+  .hero h1 span{
+    background:linear-gradient(135deg,#7c3aed,#06b6d4,#ec4899);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .hero-sub{
+    font-size:1.05rem;color:var(--text2);
+    max-width:560px;margin:0 auto 40px;line-height:1.75;
+  }
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:60px}
+  .btn-hero-p{
+    padding:12px 28px;border-radius:8px;
+    background:var(--accent);color:#fff;font-size:.88rem;font-weight:600;
+    transition:box-shadow .2s,transform .2s;
+  }
+  .btn-hero-p:hover{box-shadow:0 0 30px rgba(124,58,237,.5);transform:translateY(-2px)}
+  .btn-hero-s{
+    padding:11px 28px;border-radius:8px;font-size:.88rem;font-weight:500;
+    border:1px solid var(--border);color:var(--text2);
+    transition:border-color .2s,color .2s;
+  }
+  .btn-hero-s:hover{border-color:var(--accent2);color:var(--accent2)}
+  /* ── STATS BAR ───────────────────────────────────────── */
+  .stats-bar{
+    display:flex;justify-content:center;gap:48px;
+    padding:20px;border-radius:var(--r);
+    background:var(--surface);border:1px solid var(--border);
+    max-width:600px;margin:0 auto;
+  }
+  .stat-item{text-align:center}
+  .stat-n{font-size:1.6rem;font-weight:700;color:var(--accent2);line-height:1}
+  .stat-l{font-size:.68rem;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+  /* ── SECTION ─────────────────────────────────────────── */
+  section{padding:90px 40px;max-width:1200px;margin:0 auto}
+  .sec-tag{
+    font-family:var(--fm);font-size:.7rem;color:var(--accent2);
+    text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;
+  }
+  .sec-h{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;letter-spacing:-.03em;margin-bottom:10px}
+  .sec-sub{font-size:.92rem;color:var(--text2);max-width:500px;line-height:1.7;margin-bottom:50px}
+  /* ── COMPONENT GRID ──────────────────────────────────── */
+  .comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .comp-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--r);overflow:hidden;
+    transition:border-color .3s,transform .3s;
+  }
+  .comp-card:hover{border-color:rgba(124,58,237,.4);transform:translateY(-4px)}
+  .comp-preview{
+    padding:36px 24px;
+    min-height:160px;
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;
+    background:linear-gradient(135deg,rgba(124,58,237,.05),rgba(6,182,212,.05));
+    border-bottom:1px solid var(--border);
+  }
+  .comp-meta{padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+  .comp-name{font-weight:600;font-size:.9rem}
+  .comp-cat{font-family:var(--fm);font-size:.65rem;color:var(--text2)}
+  .copy-btn{
+    font-family:var(--fm);font-size:.68rem;
+    padding:5px 12px;border-radius:5px;
+    border:1px solid var(--border);color:var(--text2);
+    cursor:pointer;background:transparent;
+    transition:border-color .2s,color .2s;font-family:var(--ff);
+  }
+  .copy-btn:hover{border-color:var(--accent2);color:var(--accent2)}
+  .copy-btn.copied{border-color:var(--green);color:var(--green)}
+
+  /* ════════════════════════════════════
+     ── COMPONENT DEMOS ─────────────────
+  ════════════════════════════════════ */
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:500;padding:9px 20px;border-radius:7px;border:none;cursor:pointer;transition:all .2s;font-family:var(--ff)}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{box-shadow:0 0 20px rgba(124,58,237,.5);transform:translateY(-2px)}
+  .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text2)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-ghost{background:transparent;color:var(--accent2)}
+  .btn-ghost:hover{background:rgba(6,182,212,.1)}
+  .btn-gradient{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
+  .btn-gradient:hover{box-shadow:0 0 25px rgba(236,72,153,.4);transform:translateY(-2px)}
+  .btn-glow{background:#06b6d4;color:#000;box-shadow:0 0 15px rgba(6,182,212,.4)}
+  .btn-glow:hover{box-shadow:0 0 30px rgba(6,182,212,.7)}
+  .btn-3d{background:var(--accent);color:#fff;box-shadow:0 5px 0 #4c1d95;transform:translateY(0)}
+  .btn-3d:active{box-shadow:none;transform:translateY(5px)}
+  .btn-sm{padding:6px 14px;font-size:.76rem}
+  .btn-lg{padding:13px 30px;font-size:.95rem}
+
+  /* GLASS CARD */
+  .glass-card{
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:16px;padding:24px;
+    transition:transform .3s,box-shadow .3s;
+    max-width:240px;width:100%;
+  }
+  .glass-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .gc-avatar{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px}
+  .gc-name{font-weight:600;font-size:.95rem;margin-bottom:3px}
+  .gc-role{font-size:.75rem;color:var(--text2);margin-bottom:16px}
+  .gc-stats{display:flex;gap:20px}
+  .gc-stat-n{font-weight:700;font-size:1rem;color:var(--accent2)}
+  .gc-stat-l{font-size:.62rem;color:var(--text2)}
+
+  /* FLOATING LABEL INPUT */
+  .fl-group{position:relative;margin-bottom:4px}
+  .fl-input{
+    width:220px;padding:18px 14px 6px;
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--border);border-radius:8px;
+    color:var(--text);font-size:.88rem;font-family:var(--ff);
+    outline:none;transition:border-color .2s;
+  }
+  .fl-input:focus{border-color:var(--accent)}
+  .fl-label{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    font-size:.88rem;color:var(--text2);
+    transition:all .2s;pointer-events:none;
+  }
+  .fl-input:focus + .fl-label,
+  .fl-input:not(:placeholder-shown) + .fl-label{
+    top:8px;transform:none;font-size:.65rem;color:var(--accent2);
+  }
+
+  /* TOGGLE */
+  .toggle-wrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .toggle-track{
+    width:48px;height:26px;border-radius:99px;
+    background:var(--bg3);border:1px solid var(--border);
+    position:relative;transition:background .25s;
+  }
+  .toggle-track.on{background:var(--accent)}
+  .toggle-thumb{
+    position:absolute;top:3px;left:3px;
+    width:18px;height:18px;border-radius:50%;background:#fff;
+    transition:transform .25s var(--e,cubic-bezier(.34,1.56,.64,1));
+    box-shadow:0 1px 4px rgba(0,0,0,.3);
+  }
+  .toggle-track.on .toggle-thumb{transform:translateX(22px)}
+  .toggle-lbl{font-size:.85rem;color:var(--text2)}
+
+  /* LOADERS */
+  .spin{
+    width:36px;height:36px;border:3px solid var(--border);
+    border-top-color:var(--accent);border-radius:50%;
+    animation:spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .dots-loader{display:flex;gap:6px}
+  .dot{
+    width:10px;height:10px;border-radius:50%;background:var(--accent2);
+    animation:bounce .8s infinite alternate;
+  }
+  .dot:nth-child(2){animation-delay:.15s;background:var(--accent)}
+  .dot:nth-child(3){animation-delay:.3s;background:var(--pink)}
+  @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+  .progress-wrap{width:200px}
+  .progress-bar-track{height:6px;background:var(--border);border-radius:6px;overflow:hidden;margin-top:4px}
+  .progress-fill{height:100%;width:72%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px;animation:pulseProg 2s ease-in-out infinite}
+  @keyframes pulseProg{0%,100%{opacity:.8}50%{opacity:1}}
+  .progress-label{font-size:.72rem;color:var(--text2);display:flex;justify-content:space-between;font-family:var(--fm)}
+
+  /* SKELETON */
+  .skeleton-card{padding:16px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;width:200px}
+  .skel{background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.04) 75%);background-size:200%;border-radius:4px;animation:shimmer 1.5s infinite}
+  @keyframes shimmer{to{background-position:-200% 0}}
+  .skel-avatar{width:40px;height:40px;border-radius:50%;margin-bottom:12px}
+  .skel-line{height:8px;margin-bottom:8px}
+  .skel-line.w80{width:80%}
+  .skel-line.w60{width:60%}
+  .skel-line.w90{width:90%}
+
+  /* TOAST */
+  .toast{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 16px;border-radius:8px;
+    background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);
+    font-size:.82rem;max-width:260px;
+  }
+  .toast-icon{font-size:1rem}
+  .toast-error{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.2)}
+  .toast-warn{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.2)}
+
+  /* BADGE */
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:.65rem;font-weight:600;padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+  .badge-purple{background:rgba(124,58,237,.15);color:#a78bfa;border:1px solid rgba(124,58,237,.2)}
+  .badge-cyan{background:rgba(6,182,212,.12);color:#22d3ee;border:1px solid rgba(6,182,212,.2)}
+  .badge-green{background:rgba(16,185,129,.1);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+  .badge-red{background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.2)}
+
+  /* TYPING */
+  .typing-text{
+    font-family:var(--fm);font-size:1.1rem;color:var(--accent2);
+    border-right:2px solid var(--accent2);
+    white-space:nowrap;overflow:hidden;
+    animation:typing 3s steps(20) infinite, blink .7s step-end infinite alternate;
+    max-width:240px;
+  }
+  @keyframes typing{0%,100%{width:0}50%{width:240px}}
+  @keyframes blink{50%{border-color:transparent}}
+
+  /* GRADIENT TEXT */
+  .grad-text{
+    font-size:2rem;font-weight:800;letter-spacing:-.04em;
+    background:linear-gradient(90deg,#7c3aed,#06b6d4,#ec4899,#f59e0b);
+    background-size:300%;
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    animation:gradShift 4s linear infinite;
+  }
+  @keyframes gradShift{to{background-position:300%}}
+
+  /* PULSE BADGE */
+  .pulse-badge{display:flex;align-items:center;gap:8px;font-size:.82rem}
+  .pulse-dot{width:10px;height:10px;border-radius:50%;background:var(--green);position:relative}
+  .pulse-dot::after{
+    content:'';position:absolute;inset:-4px;border-radius:50%;
+    background:rgba(16,185,129,.4);
+    animation:pulseRing 1.5s ease-out infinite;
+  }
+  @keyframes pulseRing{to{transform:scale(2.5);opacity:0}}
+
+  /* NEON CARD */
+  .neon-card{
+    padding:24px;border-radius:12px;
+    border:1px solid rgba(6,182,212,.4);
+    background:rgba(6,182,212,.04);
+    box-shadow:0 0 20px rgba(6,182,212,.1),inset 0 0 20px rgba(6,182,212,.03);
+    max-width:220px;text-align:center;
+    transition:box-shadow .3s;
+  }
+  .neon-card:hover{box-shadow:0 0 40px rgba(6,182,212,.25),inset 0 0 30px rgba(6,182,212,.06)}
+  .neon-title{font-size:1rem;font-weight:700;color:var(--accent2);margin-bottom:8px;text-shadow:0 0 12px rgba(6,182,212,.6)}
+  .neon-val{font-family:var(--fm);font-size:2rem;font-weight:700;color:var(--accent2)}
+
+  /* PRICING */
+  .pricing-card{
+    padding:28px;border-radius:16px;
+    background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);
+    max-width:220px;text-align:center;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .pricing-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(124,58,237,.2)}
+  .pricing-tier{font-family:var(--fm);font-size:.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+  .pricing-price{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;margin-bottom:4px}
+  .pricing-period{font-size:.72rem;color:var(--text2);margin-bottom:16px}
+  .pricing-features{list-style:none;font-size:.8rem;color:var(--text2);margin-bottom:20px;text-align:left}
+  .pricing-features li{padding:4px 0;display:flex;align-items:center;gap:6px}
+  .pricing-features li::before{content:'✓';color:var(--green);font-weight:700}
+
+  /* FOOTER */
+  footer{text-align:center;padding:50px 40px;color:var(--text2);font-size:.82rem;border-top:1px solid var(--border)}
+  footer a{color:var(--accent2)}
+
+  /* THEME BUTTONS */
+  .themes-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:40px}
+  .theme-btn{
+    font-size:.76rem;font-family:var(--fm);
+    padding:6px 16px;border-radius:6px;
+    border:1px solid var(--border);color:var(--text2);
+    cursor:pointer;background:transparent;
+    transition:all .2s;
+  }
+  .theme-btn:hover,.theme-btn.active{border-color:var(--accent2);color:var(--accent2);background:rgba(6,182,212,.08)}
+
+  @media(max-width:640px){
+    nav{padding:14px 20px}
+    section{padding:60px 20px}
+    .nav-links{display:none}
+    .hero h1{font-size:2.5rem}
+    .stats-bar{gap:24px}
+  }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">devui.components</div>
+  <div class="nav-links">
+    <a href="#buttons">Buttons</a>
+    <a href="#cards">Cards</a>
+    <a href="#forms">Forms</a>
+    <a href="#loaders">Loaders</a>
+    <a href="#animations">Animations</a>
+  </div>
+  <a href="https://github.com/Karthikeya1503/devui-components" class="nav-star" target="_blank">⭐ Star on GitHub</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-badge">Free & Open Source · v1.0.0</div>
+    <h1>Beautiful UI<br/><span>Copy. Paste. Ship.</span></h1>
+    <p class="hero-sub">A free collection of stunning, production-ready UI components. Pure HTML + CSS. No framework, no install — just copy what you need.</p>
+    <div class="hero-btns">
+      <a href="#components" class="btn-hero-p">Browse Components</a>
+      <a href="https://github.com/Karthikeya1503/devui-components" target="_blank" class="btn-hero-s">View on GitHub →</a>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-n">40+</div><div class="stat-l">Components</div></div>
+      <div class="stat-item"><div class="stat-n">3</div><div class="stat-l">Themes</div></div>
+      <div class="stat-item"><div class="stat-n">0</div><div class="stat-l">Dependencies</div></div>
+      <div class="stat-item"><div class="stat-n">MIT</div><div class="stat-l">License</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPONENTS SECTION -->
+<section id="components">
+  <div class="sec-tag">// components</div>
+  <h2 class="sec-h">Everything You Need</h2>
+  <p class="sec-sub">Hover over any card to see interactions. Click "Copy CSS" to grab the styles.</p>
+
+  <!-- BUTTONS -->
+  <div class="sec-tag" id="buttons" style="margin-top:40px">// buttons</div>
+  <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px;letter-spacing:-.02em">Buttons</h3>
+  <div class="comp-grid">
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-outline">Outline</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Base Buttons</div><div class="comp-cat">buttons / base</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'btn-base')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <button class="btn btn-gradient">Gradient</button>
+        <button class="btn btn-glow">Glow</button>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Gradient & Glow</div><div class="comp-cat">buttons / special</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'btn-gradient')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Medium</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Button Sizes</div><div class="comp-cat">buttons / sizes</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'btn-sizes')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <button class="btn btn-3d">Press Me</button>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">3D Press Button</div><div class="comp-cat">buttons / 3d</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'btn-3d')">Copy CSS</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CARDS -->
+  <div class="sec-tag" id="cards" style="margin-top:56px">// cards</div>
+  <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px;letter-spacing:-.02em">Cards</h3>
+  <div class="comp-grid">
+
+    <div class="comp-card">
+      <div class="comp-preview" style="background:rgba(255,255,255,.02)">
+        <div class="glass-card">
+          <div class="gc-avatar">👤</div>
+          <div class="gc-name">Karthikeya</div>
+          <div class="gc-role">AI Engineer</div>
+          <div class="gc-stats">
+            <div><div class="gc-stat-n">47</div><div class="gc-stat-l">Repos</div></div>
+            <div><div class="gc-stat-n">312</div><div class="gc-stat-l">Stars</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Glass Profile Card</div><div class="comp-cat">cards / glass</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'glass-card')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <div class="neon-card">
+          <div class="neon-title">CPU Usage</div>
+          <div class="neon-val">72%</div>
+        </div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Neon Stats Card</div><div class="comp-cat">cards / neon</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'neon-card')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <div class="pricing-card">
+          <div class="pricing-tier">Pro</div>
+          <div class="pricing-price">$9<span style="font-size:1rem;font-weight:400">.99</span></div>
+          <div class="pricing-period">per month</div>
+          <ul class="pricing-features">
+            <li>Unlimited projects</li>
+            <li>Priority support</li>
+            <li>Custom domains</li>
+          </ul>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">Get Started</button>
+        </div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Pricing Card</div><div class="comp-cat">cards / pricing</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'pricing-card')">Copy CSS</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BADGES -->
+  <div class="sec-tag" style="margin-top:56px">// badges</div>
+  <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px;letter-spacing:-.02em">Badges & Chips</h3>
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-preview" style="flex-wrap:wrap">
+        <span class="badge badge-purple">Purple</span>
+        <span class="badge badge-cyan">Cyan</span>
+        <span class="badge badge-green">● Live</span>
+        <span class="badge badge-red">● Offline</span>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Status Badges</div><div class="comp-cat">badges / status</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'badges')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <div class="pulse-badge"><div class="pulse-dot"></div> System Online</div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Pulse Badge</div><div class="comp-cat">badges / pulse</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'pulse-badge')">Copy CSS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMS -->
+  <div class="sec-tag" id="forms" style="margin-top:56px">// forms</div>
+  <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px;letter-spacing:-.02em">Form Inputs</h3>
+  <div class="comp-grid">
+
+    <div class="comp-card">
+      <div class="comp-preview" style="flex-direction:column">
+        <div class="fl-group">
+          <input class="fl-input" type="text" placeholder=" " id="fi1"/>
+          <label class="fl-label" for="fi1">Email address</label>
+        </div>
+        <div class="fl-group" style="margin-top:12px">
+          <input class="fl-input" type="text" placeholder=" " id="fi2"/>
+          <label class="fl-label" for="fi2">Password</label>
+        </div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Floating Label Input</div><div class="comp-cat">forms / inputs</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'float-input')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview" style="flex-direction:column;gap:16px">
+        <div class="toggle-wrap" onclick="this.querySelector('.toggle-track').classList.toggle('on')">
+          <div class="toggle-track on"><div class="toggle-thumb"></div></div>
+          <span class="toggle-lbl">Notifications</span>
+        </div>
+        <div class="toggle-wrap" onclick="this.querySelector('.toggle-track').classList.toggle('on')">
+          <div class="toggle-track"><div class="toggle-thumb"></div></div>
+          <span class="toggle-lbl">Dark mode</span>
+        </div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Toggle Switch</div><div class="comp-cat">forms / toggle</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'toggle')">Copy CSS</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LOADERS -->
+  <div class="sec-tag" id="loaders" style="margin-top:56px">// loaders</div>
+  <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px;letter-spacing:-.02em">Loaders & Progress</h3>
+  <div class="comp-grid">
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <div class="spin"></div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Spinner</div><div class="comp-cat">loaders / spinner</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'spinner')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <div class="dots-loader">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Bouncing Dots</div><div class="comp-cat">loaders / dots</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'dots')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview" style="flex-direction:column">
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Uploading</span><span>72%</span></div>
+          <div class="progress-bar-track"><div class="progress-fill"></div></div>
+        </div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Progress Bar</div><div class="comp-cat">loaders / progress</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'progress')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <div class="skeleton-card">
+          <div class="skel skel-avatar"></div>
+          <div class="skel skel-line w80"></div>
+          <div class="skel skel-line w60"></div>
+          <div class="skel skel-line w90"></div>
+        </div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Skeleton Screen</div><div class="comp-cat">loaders / skeleton</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'skeleton')">Copy CSS</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ANIMATIONS -->
+  <div class="sec-tag" id="animations" style="margin-top:56px">// animations</div>
+  <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px;letter-spacing:-.02em">Animations</h3>
+  <div class="comp-grid">
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <div class="grad-text">DevUI</div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Animated Gradient Text</div><div class="comp-cat">animations / text</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'grad-text')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview">
+        <div class="typing-text">Building the future...</div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Typewriter Effect</div><div class="comp-cat">animations / typing</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'typewriter')">Copy CSS</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-preview" style="flex-direction:column;gap:10px">
+        <div class="toast"><span class="toast-icon">✅</span> Changes saved successfully!</div>
+        <div class="toast toast-error"><span class="toast-icon">❌</span> Something went wrong.</div>
+        <div class="toast toast-warn"><span class="toast-icon">⚠️</span> This action is irreversible.</div>
+      </div>
+      <div class="comp-meta">
+        <div><div class="comp-name">Toast Notifications</div><div class="comp-cat">modals / toast</div></div>
+        <button class="copy-btn" onclick="copyCSS(this,'toast')">Copy CSS</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built with ❤️ by <a href="https://github.com/Karthikeya1503" target="_blank">Jarugula Venkata Karthikeya</a> · MIT License</p>
+  <p style="margin-top:6px;font-size:.76rem">Pure HTML + CSS · Zero dependencies · <a href="https://github.com/Karthikeya1503/devui-components" target="_blank">⭐ Star on GitHub</a></p>
+</footer>
+
+<script>
+function copyCSS(btn, key) {
+  const snippets = {
+    'btn-base': `.btn { display:inline-flex; align-items:center; gap:6px; font-size:.85rem; font-weight:500; padding:9px 20px; border-radius:7px; border:none; cursor:pointer; transition:all .2s; }\n.btn-primary { background:#7c3aed; color:#fff; }\n.btn-primary:hover { box-shadow:0 0 20px rgba(124,58,237,.5); transform:translateY(-2px); }\n.btn-outline { background:transparent; border:1px solid rgba(255,255,255,.12); color:#7a7a9a; }\n.btn-outline:hover { border-color:#7c3aed; color:#7c3aed; }\n.btn-ghost { background:transparent; color:#06b6d4; }\n.btn-ghost:hover { background:rgba(6,182,212,.1); }`,
+    'btn-gradient': `.btn-gradient { background:linear-gradient(135deg,#7c3aed,#ec4899); color:#fff; border:none; padding:9px 20px; border-radius:7px; cursor:pointer; font-weight:500; transition:all .2s; }\n.btn-gradient:hover { box-shadow:0 0 25px rgba(236,72,153,.4); transform:translateY(-2px); }\n.btn-glow { background:#06b6d4; color:#000; border:none; padding:9px 20px; border-radius:7px; cursor:pointer; box-shadow:0 0 15px rgba(6,182,212,.4); transition:box-shadow .2s; }\n.btn-glow:hover { box-shadow:0 0 30px rgba(6,182,212,.7); }`,
+    'btn-3d': `.btn-3d { background:#7c3aed; color:#fff; border:none; padding:9px 20px; border-radius:7px; cursor:pointer; font-weight:600; box-shadow:0 5px 0 #4c1d95; transform:translateY(0); transition:box-shadow .1s, transform .1s; }\n.btn-3d:active { box-shadow:none; transform:translateY(5px); }`,
+    'btn-sizes': `.btn-sm { padding:6px 14px; font-size:.76rem; }\n.btn-md { padding:9px 20px; font-size:.85rem; }\n.btn-lg { padding:13px 30px; font-size:.95rem; }`,
+    'glass-card': `.glass-card { background:rgba(255,255,255,.06); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:24px; transition:transform .3s, box-shadow .3s; }\n.glass-card:hover { transform:translateY(-6px); box-shadow:0 20px 60px rgba(0,0,0,.4); }`,
+    'neon-card': `.neon-card { padding:24px; border-radius:12px; border:1px solid rgba(6,182,212,.4); background:rgba(6,182,212,.04); box-shadow:0 0 20px rgba(6,182,212,.1); transition:box-shadow .3s; }\n.neon-card:hover { box-shadow:0 0 40px rgba(6,182,212,.25); }\n.neon-title { color:#22d3ee; text-shadow:0 0 12px rgba(6,182,212,.6); }`,
+    'pricing-card': `.pricing-card { padding:28px; border-radius:16px; background:rgba(124,58,237,.08); border:1px solid rgba(124,58,237,.2); transition:transform .3s, box-shadow .3s; }\n.pricing-card:hover { transform:translateY(-6px); box-shadow:0 20px 40px rgba(124,58,237,.2); }`,
+    'badges': `.badge { display:inline-flex; align-items:center; gap:5px; font-size:.65rem; font-weight:600; padding:3px 10px; border-radius:99px; text-transform:uppercase; letter-spacing:.05em; }\n.badge-purple { background:rgba(124,58,237,.15); color:#a78bfa; border:1px solid rgba(124,58,237,.2); }\n.badge-cyan { background:rgba(6,182,212,.12); color:#22d3ee; border:1px solid rgba(6,182,212,.2); }\n.badge-green { background:rgba(16,185,129,.1); color:#34d399; border:1px solid rgba(16,185,129,.2); }`,
+    'pulse-badge': `.pulse-badge { display:flex; align-items:center; gap:8px; font-size:.85rem; }\n.pulse-dot { width:10px; height:10px; border-radius:50%; background:#10b981; position:relative; }\n.pulse-dot::after { content:''; position:absolute; inset:-4px; border-radius:50%; background:rgba(16,185,129,.4); animation:pulseRing 1.5s ease-out infinite; }\n@keyframes pulseRing { to { transform:scale(2.5); opacity:0; } }`,
+    'float-input': `.fl-group { position:relative; }\n.fl-input { width:100%; padding:18px 14px 6px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:8px; color:#f0f0f8; font-size:.88rem; outline:none; transition:border-color .2s; }\n.fl-input:focus { border-color:#7c3aed; }\n.fl-label { position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:.88rem; color:#7a7a9a; transition:all .2s; pointer-events:none; }\n.fl-input:focus + .fl-label, .fl-input:not(:placeholder-shown) + .fl-label { top:8px; transform:none; font-size:.65rem; color:#06b6d4; }`,
+    'toggle': `.toggle-track { width:48px; height:26px; border-radius:99px; background:#1a1a2e; border:1px solid rgba(255,255,255,.08); position:relative; transition:background .25s; cursor:pointer; }\n.toggle-track.on { background:#7c3aed; }\n.toggle-thumb { position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .25s cubic-bezier(.34,1.56,.64,1); box-shadow:0 1px 4px rgba(0,0,0,.3); }\n.toggle-track.on .toggle-thumb { transform:translateX(22px); }`,
+    'spinner': `.spin { width:36px; height:36px; border:3px solid rgba(255,255,255,.08); border-top-color:#7c3aed; border-radius:50%; animation:spin 1s linear infinite; }\n@keyframes spin { to { transform:rotate(360deg); } }`,
+    'dots': `.dots-loader { display:flex; gap:6px; }\n.dot { width:10px; height:10px; border-radius:50%; background:#06b6d4; animation:bounce .8s infinite alternate; }\n.dot:nth-child(2) { animation-delay:.15s; background:#7c3aed; }\n.dot:nth-child(3) { animation-delay:.3s; background:#ec4899; }\n@keyframes bounce { from { transform:translateY(0); } to { transform:translateY(-12px); } }`,
+    'skeleton': `.skel { background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.04) 75%); background-size:200%; border-radius:4px; animation:shimmer 1.5s infinite; }\n@keyframes shimmer { to { background-position:-200% 0; } }`,
+    'progress': `.progress-bar-track { height:6px; background:rgba(255,255,255,.08); border-radius:6px; overflow:hidden; }\n.progress-fill { height:100%; background:linear-gradient(90deg,#7c3aed,#06b6d4); border-radius:6px; transition:width 1s ease; }`,
+    'grad-text': `.grad-text { background:linear-gradient(90deg,#7c3aed,#06b6d4,#ec4899,#f59e0b); background-size:300%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:gradShift 4s linear infinite; }\n@keyframes gradShift { to { background-position:300%; } }`,
+    'typewriter': `.typing-text { font-family:monospace; border-right:2px solid #06b6d4; white-space:nowrap; overflow:hidden; animation:typing 3s steps(20) infinite, blink .7s step-end infinite alternate; }\n@keyframes typing { 0%,100% { width:0; } 50% { width:100%; } }\n@keyframes blink { 50% { border-color:transparent; } }`,
+    'toast': `.toast { display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:8px; font-size:.85rem; }\n.toast-success { background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.25); }\n.toast-error { background:rgba(239,68,68,.1); border:1px solid rgba(239,68,68,.2); }\n.toast-warn { background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.2); }`,
+  };
+
+  const code = snippets[key] || '/* See source files */';
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy CSS';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
